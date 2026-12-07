@@ -122,39 +122,39 @@ export function VideoTile({
       )}
 
       {/* Top Badges: PTT Transmitting / Screen Share / Signal Strength */}
-      <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
-        <div className="flex items-center gap-1.5">
+      <div className="absolute top-1.5 left-1.5 right-1.5 sm:top-2.5 sm:left-2.5 sm:right-2.5 flex items-center justify-between gap-1.5 sm:gap-2 pointer-events-none">
+        <div className="flex items-center gap-1.5 min-w-0">
           {isTransmittingPtt && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-slate-950 shadow-md">
-              <Radio className="h-3 w-3 animate-pulse" />
-              Transmitting
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2 sm:px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-950 shadow-md">
+              <Radio className="h-3 w-3 animate-pulse shrink-0" />
+              <span className="truncate">Transmitting</span>
             </span>
           )}
           {mediaState.isScreenSharing && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/90 px-2 py-0.5 text-[11px] font-semibold text-slate-950">
-              <MonitorUp className="h-3 w-3" />
-              Screen
+            <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/90 px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold text-slate-950">
+              <MonitorUp className="h-3 w-3 shrink-0" />
+              <span>Screen</span>
             </span>
           )}
         </div>
-        <div className="pointer-events-auto">
+        <div className="pointer-events-auto shrink-0">
           <SignalBars stats={stats} isLocal={isLocal} />
         </div>
       </div>
 
       {/* Bottom Name & Mic Badge */}
-      <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
-        <div className="inline-flex max-w-[85%] items-center gap-1.5 rounded-lg bg-black/60 px-2.5 py-1 backdrop-blur-md border border-white/10">
+      <div className="absolute bottom-1.5 left-1.5 right-1.5 sm:bottom-2.5 sm:left-2.5 sm:right-2.5 flex items-center justify-between gap-2 pointer-events-none">
+        <div className="inline-flex max-w-[90%] items-center gap-1.5 rounded-lg bg-black/60 px-2 sm:px-2.5 py-0.5 sm:py-1 backdrop-blur-md border border-white/10">
           {mediaState.isMuted && !isTransmittingPtt ? (
-            <MicOff className="h-3.5 w-3.5 shrink-0 text-rose-400" />
+            <MicOff className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 text-rose-400" />
           ) : mediaState.isPttMode ? (
             <Radio
-              className={`h-3.5 w-3.5 shrink-0 ${
+              className={`h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 ${
                 isTransmittingPtt ? 'text-amber-400' : 'text-slate-400'
               }`}
             />
           ) : null}
-          <span className="truncate text-xs sm:text-sm font-medium text-white">
+          <span className="truncate text-[11px] sm:text-sm font-medium text-white">
             {name}
             {isLocal ? ' (You)' : ''}
           </span>

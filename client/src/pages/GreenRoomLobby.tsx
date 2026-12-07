@@ -115,12 +115,12 @@ export function GreenRoomLobby({
   return (
     <div className="min-h-screen bg-[#0f1115] text-slate-100 flex flex-col">
       {/* Top Bar */}
-      <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-4">
-        <div className="flex items-center gap-3">
+      <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={onGoHome}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#2c323d] bg-[#181b21] text-slate-300 transition hover:text-white"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#2c323d] bg-[#181b21] text-slate-300 transition hover:text-white"
             aria-label="Back to home"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -131,7 +131,7 @@ export function GreenRoomLobby({
         <button
           type="button"
           onClick={handleCopyLink}
-          className="inline-flex items-center gap-2 rounded-xl border border-[#2c323d] bg-[#181b21] px-3 py-2 text-xs font-mono font-semibold text-slate-200 transition hover:border-emerald-500/40"
+          className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-[#2c323d] bg-[#181b21] px-2.5 sm:px-3 py-2 text-xs font-mono font-semibold text-slate-200 transition hover:border-emerald-500/40"
         >
           <Radio className="h-3.5 w-3.5 text-emerald-400" />
           <span>{roomCode}</span>
@@ -144,8 +144,8 @@ export function GreenRoomLobby({
       </header>
 
       {/* Green Room Main Content */}
-      <main className="mx-auto flex w-full max-w-5xl flex-1 items-center px-5 py-6">
-        <div className="grid w-full gap-8 lg:grid-cols-12 items-center">
+      <main className="mx-auto flex w-full max-w-5xl flex-1 items-center px-4 sm:px-5 py-4 sm:py-6">
+        <div className="grid w-full gap-6 lg:gap-8 lg:grid-cols-12 items-center">
           {/* Camera / Audio Preview */}
           <div className="lg:col-span-7 space-y-3">
             <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#181b21] shadow-2xl">
@@ -177,66 +177,66 @@ export function GreenRoomLobby({
             )}
 
             {/* Quick Pre-Join Controls */}
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2 pt-1">
               <button
                 type="button"
                 onClick={onToggleMute}
                 disabled={isPttMode}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
+                className={`inline-flex items-center justify-center gap-2 rounded-xl px-3 sm:px-4 py-2.5 text-xs font-semibold transition ${
                   isMuted || isPttMode
                     ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                     : 'bg-[#181b21] text-slate-100 border border-[#2c323d] hover:bg-[#21262e]'
                 } disabled:opacity-60`}
               >
                 {isMuted || isPttMode ? (
-                  <MicOff className="h-4 w-4" />
+                  <MicOff className="h-4 w-4 shrink-0" />
                 ) : (
-                  <Mic className="h-4 w-4 text-emerald-400" />
+                  <Mic className="h-4 w-4 shrink-0 text-emerald-400" />
                 )}
-                {isPttMode ? 'Muted (PTT)' : isMuted ? 'Mic Muted' : 'Mic On'}
+                <span className="truncate">{isPttMode ? 'Muted (PTT)' : isMuted ? 'Mic Muted' : 'Mic On'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={onToggleCamera}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
+                className={`inline-flex items-center justify-center gap-2 rounded-xl px-3 sm:px-4 py-2.5 text-xs font-semibold transition ${
                   isCameraOff || isAudioOnly
                     ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                     : 'bg-[#181b21] text-slate-100 border border-[#2c323d] hover:bg-[#21262e]'
                 }`}
               >
                 {isCameraOff || isAudioOnly ? (
-                  <VideoOff className="h-4 w-4" />
+                  <VideoOff className="h-4 w-4 shrink-0" />
                 ) : (
-                  <Video className="h-4 w-4 text-emerald-400" />
+                  <Video className="h-4 w-4 shrink-0 text-emerald-400" />
                 )}
-                {isCameraOff || isAudioOnly ? 'Camera Off' : 'Camera On'}
+                <span className="truncate">{isCameraOff || isAudioOnly ? 'Camera Off' : 'Camera On'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={onTogglePttMode}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
+                className={`inline-flex items-center justify-center gap-2 rounded-xl px-3 sm:px-4 py-2.5 text-xs font-semibold transition ${
                   isPttMode
                     ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
                     : 'bg-[#181b21] text-slate-300 border border-[#2c323d] hover:bg-[#21262e]'
                 }`}
               >
-                <Radio className="h-4 w-4" />
-                {isPttMode ? 'Push-to-Talk: ON' : 'Open Mic'}
+                <Radio className="h-4 w-4 shrink-0" />
+                <span className="truncate">{isPttMode ? 'PTT: ON' : 'Open Mic'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={onToggleAudioOnly}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
+                className={`inline-flex items-center justify-center gap-2 rounded-xl px-3 sm:px-4 py-2.5 text-xs font-semibold transition ${
                   isAudioOnly
                     ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                     : 'bg-[#181b21] text-slate-300 border border-[#2c323d] hover:bg-[#21262e]'
                 }`}
               >
-                <Wifi className="h-4 w-4" />
-                {isAudioOnly ? 'Audio-Only: ON' : 'Low-Bandwidth'}
+                <Wifi className="h-4 w-4 shrink-0" />
+                <span className="truncate">{isAudioOnly ? 'Audio-Only' : 'Low-Bandwidth'}</span>
               </button>
             </div>
           </div>
@@ -244,7 +244,7 @@ export function GreenRoomLobby({
           {/* Join & Device Settings Form */}
           <form
             onSubmit={handleFormSubmit}
-            className="lg:col-span-5 rounded-3xl border border-[#2c323d] bg-[#181b21] p-6 shadow-2xl space-y-5"
+            className="lg:col-span-5 rounded-2xl sm:rounded-3xl border border-[#2c323d] bg-[#181b21] p-4 sm:p-6 shadow-2xl space-y-4 sm:space-y-5"
           >
             <div>
               <div className="flex items-center justify-between">
